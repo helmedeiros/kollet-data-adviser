@@ -1,0 +1,23 @@
+database:
+  # SQLite for local development
+  url: "sqlite:///data/kollet.db"
+  # PostgreSQL for production
+  # url: "postgresql://user:password@localhost:5432/kollet"
+  echo: false
+  pool_size: 5
+  max_overflow: 10
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/kollet.log"
+  console: true
+
+analytics:
+  default_date_range_days: 30
+  default_top_n: 10
+  dropoff_threshold_percent: 20.0
+
+export:
+  default_format: "csv"
+  output_directory: "data/exports"
